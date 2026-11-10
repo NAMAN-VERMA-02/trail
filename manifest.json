@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Trail",
+  "version": "0.1.0",
+  "description": "Full-text search over every page you've read. 100% local, nothing leaves your device.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Trail" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Ctrl+Shift+K", "mac": "Command+Shift+K" }, "description": "Search Trail" }
+  }
+}

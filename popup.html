@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --b: #8884; --a: #4f7cff; }
+  body { width: 440px; margin: 0; font: 13px/1.4 system-ui, sans-serif; }
+  #q { width: calc(100% - 24px); margin: 12px; padding: 9px 10px; font-size: 15px; border: 1px solid var(--b); border-radius: 8px; background: transparent; color: inherit; box-sizing: border-box; }
+  #q:focus { outline: 2px solid var(--a); }
+  #list { max-height: 380px; overflow-y: auto; }
+  .r { padding: 8px 14px; cursor: pointer; border-top: 1px solid var(--b); }
+  .r:hover, .r:focus { background: #8882; outline: none; }
+  .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .u { font-size: 11px; opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s { margin-top: 2px; opacity: .85; }
+  mark { background: #ffd54f; color: #000; border-radius: 2px; }
+  #empty { padding: 20px 14px; opacity: .6; }
+  footer { border-top: 1px solid var(--b); padding: 8px 14px; font-size: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  footer button { font: inherit; cursor: pointer; }
+  #bl { width: 100%; height: 70px; font: 11px monospace; }
+  #bl[hidden] { display: none; }
+</style>
+<input id="q" placeholder="Search everything you've read…" autofocus autocomplete="off">
+<div id="list" role="list"></div>
+<footer>
+  <span id="n"></span>
+  <label><input type="checkbox" id="pause"> Pause</label>
+  <button id="blbtn">Blocklist</button>
+  <button id="wipe">Delete everything</button>
+  <textarea id="bl" hidden placeholder="one host fragment per line"></textarea>
+</footer>
+<script src="search.js"></script>
+<script src="db.js"></script>
+<script src="popup.js"></script>
