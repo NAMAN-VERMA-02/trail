@@ -15,7 +15,7 @@ Browser history only searches titles and URLs. Trail searches the page text.
 
 ## How it works
 
-![trail pipeline drawn as a circuit board: content.js → background.js → IndexedDB → search.js → Open + highlight](docs/pipeline.svg)
+![trail pipeline drawn as a cable car line: content.js → background.js → IndexedDB → search.js → Open + highlight](docs/pipeline.svg)
 
 
 - `content.js` counts 10 seconds of *visible* time on a page, then sends its text (first 30k chars) to the background worker.
