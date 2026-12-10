@@ -15,6 +15,9 @@ Browser history only searches titles and URLs. Trail searches the page text.
 
 ## How it works
 
+![trail pipeline drawn as a circuit board: content.js → background.js → IndexedDB → search.js → Open + highlight](docs/pipeline.svg)
+
+
 - `content.js` counts 10 seconds of *visible* time on a page, then sends its text (first 30k chars) to the background worker.
 - `background.js` drops it if you've paused Trail or the host is on the blocklist, otherwise stores it in IndexedDB keyed by URL.
 - `popup.js` loads pages and ranks them with `search.js`: every query word must match; title hits count 5x; recent pages get a small boost.
